@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "lang": "en",
+    "title": "What does cooking mean? | The science of flavour",
+    "description": "Hervé This, the father of molecular gastronomy, on what cooking really means, how colour shapes taste, and the secret to the perfect egg.",
+    "canonicalUrl": "https://achury.github.io/orchard-interface/",
+    "siteName": "Orchard Interface"
+  },
+  "blocks": [
+    {
+      "type": "gallery",
+      "id": "what-does-cooking-mean",
+      "heading": "What does cooking mean?",
+      "body": "Is it simply applying heat to a food product? A way of making certain food safe to eat? Or a way to create flavour and make food more appealing? This is just part of what Hervé This, the father of molecular gastronomy, has dedicated his life to finding out. We spoke to him to find out what his experiments have told him. And in the process even discovered the secret to cooking the perfect egg…",
+      "images": [
+        {
+          "src": "images/gallery-pot.jpg",
+          "alt": "A steaming aluminium pot over an open wood fire",
+          "width": 600,
+          "height": 970
+        },
+        {
+          "src": "images/gallery-chef.jpg",
+          "alt": "A chef in whites arranging small samples on a tiled bench",
+          "width": 600,
+          "height": 475
+        },
+        {
+          "src": "images/gallery-eggs.jpg",
+          "alt": "Eight soft-cooked eggs in an egg tray, yolks exposed",
+          "width": 600,
+          "height": 475
+        }
+      ],
+      "highlight": {
+        "eyebrow": "The perfect egg",
+        "text": "Keep water between 67 and 68°C for a flavourful, tender yolk"
+      }
+    },
+    {
+      "type": "cards",
+      "id": "taste-the-colours",
+      "heading": "Taste the colours",
+      "cards": [
+        {
+          "title": "Red",
+          "description": "Red foods remind us of berries and soft fruits, so we anticipate a sweet taste.",
+          "href": "colours/red/",
+          "image": {
+            "src": "images/card-red.jpg",
+            "alt": "A spoon holding a glossy red gel",
+            "width": 600,
+            "height": 480
+          }
+        },
+        {
+          "title": "Green",
+          "description": "Fresh, zingy green colours are reminiscent of unripe fruit, promising sour or acid flavours.",
+          "href": "colours/green/",
+          "image": {
+            "src": "images/card-green.jpg",
+            "alt": "A spoon holding a bright green gel",
+            "width": 600,
+            "height": 480
+          }
+        },
+        {
+          "title": "White",
+          "description": "White foods evoke memories of salt and salty flavours, driving the expectation of a savoury treat.",
+          "href": "colours/white/",
+          "image": {
+            "src": "images/card-white.jpg",
+            "alt": "A spoon holding a white, creamy gel",
+            "width": 600,
+            "height": 480
+          }
+        }
+      ]
+    }
+  ]
+}

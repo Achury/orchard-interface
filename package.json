@@ -23,6 +23,7 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
+    "handlebars": "^4.7.10",
     "prettier": "^3.10.3",
     "sass-embedded": "^1.109.0",
     "stylelint": "^18.2.0",
