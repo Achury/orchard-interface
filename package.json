@@ -1,0 +1,22 @@
+{
+  "name": "orchard-interface",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CMS-driven Gallery and Cards content blocks built with vanilla TypeScript, SCSS and Vite.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "sass-embedded": "^1.109.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
