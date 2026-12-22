@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{meta.lang}}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Orchard Interface</title>
+    <title>{{meta.title}}</title>
+    <meta name="description" content="{{meta.description}}" />
+    <link rel="canonical" href="{{meta.canonicalUrl}}" />
     <script type="module" src="/src/scripts/main.ts"></script>
   </head>
   <body>
-    <main id="main"></main>
+    <main id="main">{{#each blocks}} {{block this}} {{/each}}</main>
   </body>
 </html>
