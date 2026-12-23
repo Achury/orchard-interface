@@ -1,0 +1,32 @@
+{{!
+  Card
+
+  Link standards applied here:
+  - A real <a href> (not a <div> or <button> with a click handler), so it
+    works without JavaScript, can be opened in a new tab, bookmarked and
+    crawled by search engines.
+  - A single link per card, on the title. A CSS pseudo-element stretches its
+    clickable area over the whole card, so screen readers announce one
+    meaningful link ("Red") instead of several duplicate ones per card.
+  - The description is linked with aria-describedby, giving the short link
+    text its context when links are listed out of context.
+}}
+<article class="card">
+  <img
+    class="card__image"
+    src="{{image.src}}"
+    alt="{{image.alt}}"
+    width="{{image.width}}"
+    height="{{image.height}}"
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="card__body">
+    <h3 class="card__title">
+      <a class="card__link" href="{{href}}" aria-describedby="card-{{id}}-description">
+        {{title}}
+      </a>
+    </h3>
+    <p class="card__description" id="card-{{id}}-description">{{description}}</p>
+  </div>
+</article>

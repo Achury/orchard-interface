@@ -43,6 +43,7 @@
       "heading": "Taste the colours",
       "cards": [
         {
+          "id": "colour-red",
           "title": "Red",
           "description": "Red foods remind us of berries and soft fruits, so we anticipate a sweet taste.",
           "href": "colours/red/",
@@ -54,6 +55,7 @@
           }
         },
         {
+          "id": "colour-green",
           "title": "Green",
           "description": "Fresh, zingy green colours are reminiscent of unripe fruit, promising sour or acid flavours.",
           "href": "colours/green/",
@@ -65,6 +67,7 @@
           }
         },
         {
+          "id": "colour-white",
           "title": "White",
           "description": "White foods evoke memories of salt and salty flavours, driving the expectation of a savoury treat.",
           "href": "colours/white/",

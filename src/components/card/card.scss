@@ -1,0 +1,30 @@
+.card {
+  // Containing block for the stretched link below.
+  position: relative;
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  // Stretched link: the pseudo-element covers the whole card, so the entire
+  // card is clickable while the markup keeps a single link.
+  // Trade-off: text inside the card cannot be selected with the mouse.
+  &__link::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+  }
+
+  // The link's own outline would only wrap the title; outline the whole
+  // card instead so the focus indicator matches the clickable area.
+  &__link:focus-visible {
+    outline: none;
+  }
+
+  &:has(.card__link:focus-visible) {
+    outline: 2px solid currentcolor;
+    outline-offset: 4px;
+  }
+}

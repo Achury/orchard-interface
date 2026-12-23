@@ -41,6 +41,8 @@ export interface GalleryBlock {
 }
 
 export interface Card {
+  /** Unique id from the CMS, used to build stable element ids. */
+  id: string;
   title: string;
   description: string;
   href: string;

@@ -9,6 +9,7 @@ type ComponentInit = (root: HTMLElement) => void;
  */
 const registry: Record<string, () => Promise<{ default: ComponentInit }>> = {
   gallery: () => import('../components/gallery/gallery.ts'),
+  cards: () => import('../components/cards/cards.ts'),
 };
 
 for (const root of document.querySelectorAll<HTMLElement>('[data-component]')) {
