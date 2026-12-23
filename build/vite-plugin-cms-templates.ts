@@ -78,6 +78,17 @@ function createEnvironment(partialsDir: string): typeof Handlebars {
     return new hbs.SafeString(template(block));
   });
 
+  /**
+   * Renders a partial by name, e.g. `{{include "lightbox"}}`. Used instead of
+   * the native `{{> partial}}` syntax, which Prettier cannot format.
+   */
+  hbs.registerHelper('include', function (this: unknown, name: string) {
+    const partial = hbs.partials[name] as Handlebars.Template | undefined;
+    if (!partial) throw new Error(`[cms-templates] Unknown partial "${name}"`);
+    const template = typeof partial === 'function' ? partial : hbs.compile(partial);
+    return new hbs.SafeString(template(this));
+  });
+
   return hbs;
 }
 
