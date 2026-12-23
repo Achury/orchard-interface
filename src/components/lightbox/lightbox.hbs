@@ -1,0 +1,52 @@
+{{!
+  Lightbox dialog, rendered once per gallery and populated by lightbox.ts.
+
+  The native <dialog> opened with showModal() gives us focus trapping,
+  Escape to close, an inert background and a ::backdrop out of the box,
+  so no custom focus-trap code is needed.
+}}
+<dialog class="lightbox" aria-label="Image viewer" data-lightbox>
+  {{! autofocus: showModal() moves focus here first, so keyboard and screen
+      reader users land on a predictable control. }}
+  <button
+    type="button"
+    class="lightbox__button lightbox__button--close"
+    aria-label="Close image viewer"
+    autofocus
+    data-lightbox-close
+  >
+    <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" fill="none" />
+    </svg>
+  </button>
+
+  <figure class="lightbox__figure">
+    <img class="lightbox__image" alt="" data-lightbox-image />
+  </figure>
+
+  <button
+    type="button"
+    class="lightbox__button lightbox__button--prev"
+    aria-label="Previous image"
+    data-lightbox-prev
+  >
+    <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    class="lightbox__button lightbox__button--next"
+    aria-label="Next image"
+    data-lightbox-next
+  >
+    <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+      <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" />
+    </svg>
+  </button>
+
+  {{! Visible counter is decorative; the live region announces the full
+      position and description to screen readers on every change. }}
+  <p class="lightbox__counter" aria-hidden="true" data-lightbox-counter></p>
+  <p class="visually-hidden" aria-live="polite" data-lightbox-status></p>
+</dialog>

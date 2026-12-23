@@ -1,0 +1,44 @@
+{{!
+  Gallery block
+
+  Each image is a link to its full-size file, so the gallery is usable even
+  if JavaScript fails to load (progressive enhancement). gallery.ts upgrades
+  those links to open the image in an accessible lightbox dialog instead.
+}}
+<section class="gallery" id="{{id}}" aria-labelledby="{{id}}-heading" data-component="gallery">
+  <div class="gallery__inner">
+    {{! role="list" restores list semantics that Safari/VoiceOver drops
+          when list-style is removed with CSS. }}
+    <ul class="gallery__grid" role="list">
+      {{#each images}}
+        <li class="gallery__item">
+          <a class="gallery__link" href="{{src}}" data-gallery-item>
+            <img
+              class="gallery__image"
+              src="{{src}}"
+              alt="{{alt}}"
+              width="{{width}}"
+              height="{{height}}"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </li>
+      {{/each}}
+    </ul>
+
+    <div class="gallery__content">
+      <h2 class="gallery__heading" id="{{id}}-heading">{{heading}}</h2>
+      <p class="gallery__body">{{body}}</p>
+
+      {{#if highlight}}
+        <div class="gallery__highlight">
+          <p class="gallery__eyebrow">{{highlight.eyebrow}}</p>
+          <p class="gallery__highlight-text">{{highlight.text}}</p>
+        </div>
+      {{/if}}
+    </div>
+  </div>
+
+  {{include "lightbox"}}
+</section>
