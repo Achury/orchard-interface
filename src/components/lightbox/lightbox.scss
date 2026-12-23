@@ -1,0 +1,108 @@
+// Colours are hard-coded until the design tokens land; they will be swapped
+// for custom properties then.
+
+.lightbox {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+
+  &[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  &::backdrop {
+    background: rgb(0 0 0 / 90%);
+  }
+
+  &__figure {
+    margin: 0;
+  }
+
+  &__image {
+    display: block;
+    max-width: min(90vw, 75rem);
+    max-height: 85vh;
+    object-fit: contain;
+  }
+
+  &__button {
+    position: absolute;
+    display: grid;
+    place-items: center;
+
+    // 44px minimum target size (WCAG 2.5.5).
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 50%);
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: rgb(255 255 255 / 20%);
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentcolor;
+      outline-offset: 2px;
+    }
+
+    // `display: grid` above would otherwise override the hidden attribute.
+    &[hidden] {
+      display: none;
+    }
+
+    &--close {
+      top: 1rem;
+      right: 1rem;
+    }
+
+    &--prev,
+    &--next {
+      top: 50%;
+      translate: 0 -50%;
+    }
+
+    &--prev {
+      left: 1rem;
+    }
+
+    &--next {
+      right: 1rem;
+    }
+  }
+
+  &__counter {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    margin: 0;
+    translate: -50% 0;
+  }
+}
+
+// Stop the page behind the modal from scrolling.
+:root:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] {
+    animation: lightbox-fade-in 200ms ease-out;
+  }
+}
+
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+}
